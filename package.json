@@ -36,10 +36,10 @@
           "arch": ["x64"]
         }
       ],
-      "icon": "build/icon.ico",
-      "artifactName": "Pd-AnyFilm-${version}-${arch}-${target}.${ext}"
+      "icon": "build/icon.ico"
     },
     "nsis": {
+      "artifactName": "Pd-AnyFilm-Setup-${version}.${ext}",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
@@ -47,6 +47,9 @@
       "shortcutName": "Pd AnyFilm",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Pd-AnyFilm-Portable-${version}.${ext}"
     }
   }
 }
