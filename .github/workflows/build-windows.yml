@@ -1,0 +1,42 @@
+name: Build Pd AnyFilm Windows EXE
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build Windows Installer and Portable EXE
+        run: pnpm run dist:win
+
+      - name: Verify EXE outputs
+        shell: pwsh
+        run: |
+          Get-ChildItem dist\*.exe | Select-Object Name, Length
+          if (-not (Test-Path dist\*.exe)) { throw "No EXE produced" }
+
+      - name: Upload Windows EXE Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pd-AnyFilm-Windows-EXE
+          path: dist/*.exe
