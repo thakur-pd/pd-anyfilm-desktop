@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -40,3 +43,12 @@ jobs:
         with:
           name: Pd-AnyFilm-Windows-EXE
           path: dist/*.exe
+
+      - name: Publish GitHub Release v1.1.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete v1.1.0 --yes 2>$null
+          gh release create v1.1.0 dist/Pd-AnyFilm-Setup-1.1.0.exe dist/Pd-AnyFilm-Portable-1.1.0.exe `
+            --title "Pd AnyFilm Desktop v1.1.0 (Mobile-Identical Edition)" `
+            --notes "Updated Windows Desktop app to load the live Pd AnyFilm Vercel Edge Backend (TMDB proxy, Castle Direct HLS Player, Live TV 820+ channels, Watchlist, Made by PD Bhai) — identical to Mobile & Web."
